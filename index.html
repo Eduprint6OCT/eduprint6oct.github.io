@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#001934">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="EduPrint">
 <title>EduPrint – اطلب طباعتك أونلاين</title>
 <meta name="claude:search" content="صفحة طلب طباعة أونلاين لمطبعة في 6 أكتوبر، خطوة بخطوة. العميل يرفع ملفاته فتتعد صفحات كل ملف لوحدها، ويختار المقاس والألوان والتجليد بالصور، ويشوف السعر وهو ماشي، وفي الآخر يراجع ويبعت الطلب جاهز على واتساب. شكل معالج طلب بخطوات وشريط سعر ثابت تحت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -668,6 +672,7 @@ $("next").onclick = () => {
 };
 
 if (UPLOAD_URL) $("after2").textContent = "ملفاتك بتوصلنا أوتوماتيك أول ما تدوس ابعت، مش محتاج تبعتها تاني.";
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 drawItems();
 showOrders();
 render();
